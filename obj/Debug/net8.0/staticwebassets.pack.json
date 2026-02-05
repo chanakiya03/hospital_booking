@@ -1,0 +1,25 @@
+{
+  "Files": [
+    {
+      "Id": "D:\\projects\\HospitalBookingSystem\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.HospitalBookingSystem.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.HospitalBookingSystem.props",
+      "PackagePath": "build\\HospitalBookingSystem.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.HospitalBookingSystem.props",
+      "PackagePath": "buildMultiTargeting\\HospitalBookingSystem.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.HospitalBookingSystem.props",
+      "PackagePath": "buildTransitive\\HospitalBookingSystem.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

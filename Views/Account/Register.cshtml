@@ -1,0 +1,40 @@
+@model HospitalBookingSystem.Models.User
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-container fade-in-up">
+    <div class="auth-card glass-panel text-center">
+        <h2 class="mb-4">Create Account</h2>
+        <form asp-action="Register" class="text-start">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            
+            <div class="mb-3">
+                <label asp-for="Username" class="form-label ms-1"></label>
+                <input asp-for="Username" class="form-control" placeholder="Choose a username" />
+                <span asp-validation-for="Username" class="text-danger small ms-1"></span>
+            </div>
+            
+            <div class="mb-4">
+                <label asp-for="Password" class="form-label ms-1"></label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="Create a password" />
+                <span asp-validation-for="Password" class="text-danger small ms-1"></span>
+            </div>
+            
+            <div class="d-grid gap-2">
+                <input type="submit" value="Register" class="btn btn-primary" />
+            </div>
+            
+            <div class="mt-4 text-center">
+                <p class="text-secondary small">
+                    Already have an account? <a asp-action="Login" class="text-primary text-decoration-none fw-bold">Log in</a>
+                </p>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

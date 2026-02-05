@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="auth-container fade-in-up">
+    <div class="auth-card glass-panel text-center">
+        <h2 class="mb-4">Welcome Back</h2>
+        <form asp-action="Login" method="post" class="text-start">
+            <div class="text-danger mb-3">@ViewBag.Error</div>
+            
+            <div class="mb-3">
+                <label class="form-label ms-1">Username</label>
+                <input name="username" class="form-control" placeholder="Enter your username" required />
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label ms-1">Password</label>
+                <input name="password" type="password" class="form-control" placeholder="••••••••" required />
+            </div>
+            
+            <div class="d-grid gap-2">
+                <input type="submit" value="Log In" class="btn btn-apple" />
+            </div>
+            
+            <div class="mt-4 text-center">
+                <p class="text-secondary small">
+                    Don't have an account? <a asp-action="Register" class="text-primary text-decoration-none fw-bold">Sign up</a>
+                </p>
+            </div>
+        </form>
+    </div>
+</div>

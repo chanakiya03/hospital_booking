@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 hero-content fade-in-up">
+                <h1 class="display-1 mb-4">The Future of <br>Healthcare.</h1>
+                <p class="lead text-secondary mb-5" style="font-size: 1.5rem; font-weight: 400;">
+                    Experience the next generation of hospital appointments. Fast, secure, and purely digital.
+                </p>
+                <div class="d-flex gap-3">
+                    @if (User.Identity != null && !User.Identity.IsAuthenticated)
+                    {
+                        <a href="/Account/Register" class="btn btn-apple">Get Started</a>
+                        <a href="/Account/Login" class="btn btn-apple-secondary">Log In</a>
+                    }
+                    else
+                    {
+                        <a href="/Appointments/Create" class="btn btn-apple">Book Appointment</a>
+                        <a href="/Appointments" class="btn btn-apple-secondary">View History</a>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-6 mt-5 mt-lg-0 fade-in-up delay-200">
+                <div class="hero-image-container">
+                    <img src="~/images/hero.png" alt="Abstract Medical" class="hero-img">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container py-5 mb-5">
+    <div class="row g-4">
+        <div class="col-md-4 fade-in-up delay-300">
+            <div class="glass-panel h-100">
+                <div class="feature-icon">📅</div>
+                <h3>Effortless Booking</h3>
+                <p class="text-secondary">Schedule appointments in seconds. No phone calls, no waiting lines.</p>
+            </div>
+        </div>
+        <div class="col-md-4 fade-in-up delay-300">
+            <div class="glass-panel h-100">
+                <div class="feature-icon">👩‍⚕️</div>
+                <h3>Expert Care</h3>
+                <p class="text-secondary">Connect with top specialists across various fields of medicine.</p>
+            </div>
+        </div>
+        <div class="col-md-4 fade-in-up delay-300">
+            <div class="glass-panel h-100">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure & Private</h3>
+                <p class="text-secondary">Your health data is encrypted and stored locally with maximum security.</p>
+            </div>
+        </div>
+    </div>
+</div>

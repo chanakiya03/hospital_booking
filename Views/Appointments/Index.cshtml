@@ -1,0 +1,71 @@
+@model IEnumerable<HospitalBookingSystem.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Appointments";
+}
+
+<div class="container fade-in-up">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-bold mb-0">Appointments</h1>
+        <a asp-action="Create" class="btn btn-apple-secondary">
+             + New Appointment
+        </a>
+    </div>
+
+    <div class="glass-panel p-0 overflow-hidden">
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <div class="empty-icon">📅</div>
+                <h4>No appointments found</h4>
+                <p>Book your first appointment to see it here.</p>
+                <a asp-action="Create" class="btn btn-apple mt-3">Book Now</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-custom w-100">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Date & Time</th>
+                            <th>Doctor</th>
+                            <th>Patient</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model) {
+                            <tr class="align-middle">
+                                <td class="ps-4">
+                                    <div class="fw-bold">@item.AppointmentDate.ToString("MMM dd, yyyy")</div>
+                                    <div class="text-secondary small">@item.AppointmentDate.ToString("hh:mm tt")</div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; font-size: 0.8rem">
+                                            DR
+                                        </div>
+                                        @Html.DisplayFor(modelItem => item.Doctor.Name)
+                                    </div>
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PatientName)
+                                </td>
+                                <td>
+                                    <span class="status-badge status-pending">
+                                        Scheduled
+                                    </span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <button class="btn btn-sm btn-link text-secondary text-decoration-none">Details</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

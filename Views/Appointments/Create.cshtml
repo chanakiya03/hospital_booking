@@ -1,0 +1,39 @@
+@model HospitalBookingSystem.Models.Appointment
+
+@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<div class="auth-container fade-in-up">
+    <div class="auth-card glass-panel" style="max-width: 500px">
+        <div class="text-center mb-4">
+             <div class="feature-icon mb-2" style="font-size: 2rem">📅</div>
+            <h2 class="mb-1">Book Appointment</h2>
+            <p class="text-secondary small">Select a doctor and time slot</p>
+        </div>
+        
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            
+            <div class="mb-3">
+                <label asp-for="DoctorId" class="form-label ms-1">Specialist</label>
+                <select asp-for="DoctorId" class="form-control" asp-items="ViewBag.DoctorId"></select>
+            </div>
+            
+            <div class="mb-4">
+                <label asp-for="AppointmentDate" class="form-label ms-1">Date & Time</label>
+                <input asp-for="AppointmentDate" class="form-control" type="datetime-local" />
+                <span asp-validation-for="AppointmentDate" class="text-danger small ms-1"></span>
+            </div>
+            
+            <div class="d-grid gap-2">
+                <input type="submit" value="Confirm Booking" class="btn btn-apple" />
+                <a asp-action="Index" class="btn btn-apple-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

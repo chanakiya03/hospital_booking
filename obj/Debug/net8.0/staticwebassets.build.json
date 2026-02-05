@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "HqEnfo53+syP0aCmSTWWYmxS5hex/oMyZ6xx36vLGno=",
+  "Source": "HospitalBookingSystem",
+  "BasePath": "_content/HospitalBookingSystem",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "HospitalBookingSystem\\wwwroot",
+      "Source": "HospitalBookingSystem",
+      "ContentRoot": "D:\\projects\\HospitalBookingSystem\\wwwroot\\",
+      "BasePath": "_content/HospitalBookingSystem",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "D:\\projects\\HospitalBookingSystem\\wwwroot\\css\\site.css",
+      "SourceId": "HospitalBookingSystem",
+      "SourceType": "Discovered",
+      "ContentRoot": "D:\\projects\\HospitalBookingSystem\\wwwroot\\",
+      "BasePath": "_content/HospitalBookingSystem",
+      "RelativePath": "css/site.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\site.css"
+    }
+  ]
+}
