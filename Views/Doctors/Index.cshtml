@@ -1,55 +1,57 @@
 @model IEnumerable<HospitalBookingSystem.Models.Doctor>
 
 @{
-    ViewData["Title"] = "Doctors";
+    ViewData["Title"] = "Our Specialists";
 }
 
-<div class="container fade-in-up">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="display-6 fw-bold mb-0">Medical Specialists</h1>
-        <a asp-action="Create" class="btn btn-apple-secondary">
-             + Add Doctor
-        </a>
+<div class="hero-section text-center" style="min-height: 25vh; background: linear-gradient(135deg, rgba(88,86,214,0.1) 0%, rgba(90,200,250,0.1) 100%); padding-top: 3rem;">
+    <div class="container fade-in-up">
+        <h1 class="display-4 fw-bold mb-3">Meet Our Specialists</h1>
+        <p class="lead text-muted delay-100" style="max-width: 600px; margin: 0 auto;">Dedicated professionals committed to providing you with the best possible care.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 fade-in-up delay-200">
+        <h4 class="fw-bold mb-0 text-dark">All Doctors</h4>
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <!-- Ideally this checks for Admin role -->
+            <a asp-action="Create" class="btn btn-apple-secondary rounded-pill px-4">
+                 + Add New Doctor
+            </a>
+        }
     </div>
 
-    <div class="glass-panel p-0 overflow-hidden">
-        <div class="table-responsive">
-            <table class="table table-custom w-100">
-                <thead>
-                    <tr>
-                        <th class="ps-4">Specialist Name</th>
-                        <th>Department</th>
-                        <th>Availability</th>
-                        <th></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var item in Model) {
-                        <tr class="align-middle">
-                            <td class="ps-4">
-                                <div class="d-flex align-items-center gap-3">
-                                    <div class="bg-info bg-opacity-10 text-info rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px; font-size: 1.2rem">
-                                        👨‍⚕️
-                                    </div>
-                                    <div class="fw-bold">@item.Name</div>
-                                </div>
-                            </td>
-                            <td>
-                                <span class="badge bg-light text-dark border">@item.Specialization</span>
-                            </td>
-                            <td>
-                                <div class="d-flex align-items-center text-success">
-                                    <span class="d-inline-block bg-success rounded-circle me-2" style="width: 8px; height: 8px;"></span>
-                                    @item.Availability
-                                </div>
-                            </td>
-                            <td class="text-end pe-4">
-                                <button class="btn btn-sm btn-link text-secondary text-decoration-none">Edit</button>
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 fade-in-up delay-300">
+        @foreach (var item in Model) {
+            <div class="col">
+                <div class="card h-100 border-0 glass-panel p-4 text-center" style="transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                    <div class="mx-auto mb-4 d-flex align-items-center justify-content-center bg-light rounded-circle shadow-sm" style="width: 100px; height: 100px; border: 4px solid white;">
+                        <span style="font-size: 3rem;">👨‍⚕️</span>
+                    </div>
+                    <h4 class="card-title fw-bold mb-1">@item.Name</h4>
+                    <p class="text-primary fw-medium mb-3" style="font-size: 0.95rem;">@item.Specialization</p>
+                    
+                    <div class="d-flex justify-content-center align-items-center mb-4 text-muted" style="font-size: 0.9rem;">
+                        <span class="d-inline-block bg-success rounded-circle me-2" style="width: 8px; height: 8px;"></span>
+                        Available: @item.Availability
+                    </div>
+                    
+                    <div class="mt-auto pt-3 border-top" style="border-color: rgba(0,0,0,0.05) !important;">
+                        <a href="/Appointments/Create?doctorId=@item.Id" class="btn btn-apple w-100">Book Appointment</a>
+                    </div>
+                </div>
+            </div>
+        }
     </div>
+    
+    @if (!Model.Any())
+    {
+        <div class="empty-state glass-panel my-5 fade-in-up delay-300">
+            <div class="empty-icon">🩺</div>
+            <h4 class="fw-bold">No doctors found</h4>
+            <p>Check back later or contact administration.</p>
+        </div>
+    }
 </div>

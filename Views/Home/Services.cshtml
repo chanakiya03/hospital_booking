@@ -1,0 +1,84 @@
+@{
+    ViewData["Title"] = "Our Services";
+}
+
+<div class="hero-section text-center" style="min-height: 40vh; background: linear-gradient(135deg, rgba(52,199,89,0.1) 0%, rgba(0,122,255,0.1) 100%);">
+    <div class="container fade-in-up">
+        <h1 class="display-3 fw-bold mb-3">Comprehensive Specialties</h1>
+        <p class="lead text-muted delay-100" style="max-width: 600px; margin: 0 auto;">Explore the specialized medical departments designed to handle all aspects of your health.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row row-cols-1 row-cols-md-3 g-4 fade-in-up delay-200">
+        <!-- Cardiology -->
+        <div class="col">
+            <div class="card h-100 border-0 glass-panel">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon mb-3" style="font-size: 3.5rem;">❤️</div>
+                    <h4 class="card-title fw-bold mb-3">Cardiology</h4>
+                    <p class="card-text text-muted">Advanced heart care including diagnosis, medical management, and complex cardiovascular surgeries.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Neurology -->
+        <div class="col">
+            <div class="card h-100 border-0 glass-panel">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon mb-3" style="font-size: 3.5rem;">🧠</div>
+                    <h4 class="card-title fw-bold mb-3">Neurology</h4>
+                    <p class="card-text text-muted">Comprehensive treatment for disorders of the brain, spinal cord, and nervous system.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pediatrics -->
+        <div class="col">
+            <div class="card h-100 border-0 glass-panel">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon mb-3" style="font-size: 3.5rem;">👶</div>
+                    <h4 class="card-title fw-bold mb-3">Pediatrics</h4>
+                    <p class="card-text text-muted">Dedicated pediatric care ensuring the healthy growth and development of your children from infancy through adolescence.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orthopedics -->
+        <div class="col">
+            <div class="card h-100 border-0 glass-panel">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon mb-3" style="font-size: 3.5rem;">🦴</div>
+                    <h4 class="card-title fw-bold mb-3">Orthopedics</h4>
+                    <p class="card-text text-muted">Expertise in treating musculoskeletal conditions, joint replacements, and sports injuries.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Oncology -->
+        <div class="col">
+            <div class="card h-100 border-0 glass-panel">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon mb-3" style="font-size: 3.5rem;">🎗️</div>
+                    <h4 class="card-title fw-bold mb-3">Oncology</h4>
+                    <p class="card-text text-muted">Advanced cancer treatments combining cutting-edge therapies with compassionate patient care.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dermatology -->
+        <div class="col">
+            <div class="card h-100 border-0 glass-panel">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon mb-3" style="font-size: 3.5rem;">✨</div>
+                    <h4 class="card-title fw-bold mb-3">Dermatology</h4>
+                    <p class="card-text text-muted">Specialized care for skin conditions and cosmetic dermatology services.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center mt-5 fade-in-up delay-300">
+        <a asp-controller="Appointments" asp-action="Index" class="btn btn-apple mt-3">Ready to Consult a Specialist? Book Now</a>
+    </div>
+</div>

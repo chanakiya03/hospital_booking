@@ -110,11 +110,6 @@ D:\projects\HospitalBookingSystem\obj\Debug\net8.0\HospitalBookingSystem.RazorAs
 D:\projects\HospitalBookingSystem\obj\Debug\net8.0\HospitalBookingSystem.RazorAssemblyInfo.cs
 D:\projects\HospitalBookingSystem\obj\Debug\net8.0\staticwebassets.build.json
 D:\projects\HospitalBookingSystem\obj\Debug\net8.0\staticwebassets.development.json
-D:\projects\HospitalBookingSystem\obj\Debug\net8.0\staticwebassets\msbuild.HospitalBookingSystem.Microsoft.AspNetCore.StaticWebAssets.props
-D:\projects\HospitalBookingSystem\obj\Debug\net8.0\staticwebassets\msbuild.build.HospitalBookingSystem.props
-D:\projects\HospitalBookingSystem\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.HospitalBookingSystem.props
-D:\projects\HospitalBookingSystem\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.HospitalBookingSystem.props
-D:\projects\HospitalBookingSystem\obj\Debug\net8.0\staticwebassets.pack.json
 D:\projects\HospitalBookingSystem\obj\Debug\net8.0\scopedcss\bundle\HospitalBookingSystem.styles.css
 D:\projects\HospitalBookingSystem\obj\Debug\net8.0\Hospital.448B0D90.Up2Date
 D:\projects\HospitalBookingSystem\obj\Debug\net8.0\HospitalBookingSystem.dll
@@ -123,3 +118,12 @@ D:\projects\HospitalBookingSystem\obj\Debug\net8.0\HospitalBookingSystem.pdb
 D:\projects\HospitalBookingSystem\obj\Debug\net8.0\HospitalBookingSystem.genruntimeconfig.cache
 D:\projects\HospitalBookingSystem\obj\Debug\net8.0\ref\HospitalBookingSystem.dll
 D:\projects\HospitalBookingSystem\bin\Debug\net8.0\HospitalBookingSystem.staticwebassets.runtime.json
+D:\projects\HospitalBookingSystem\bin\Debug\net8.0\HospitalBookingSystem.staticwebassets.endpoints.json
+D:\projects\HospitalBookingSystem\obj\Debug\net8.0\rpswa.dswa.cache.json
+D:\projects\HospitalBookingSystem\obj\Debug\net8.0\HospitalBookingSystem.sourcelink.json
+D:\projects\HospitalBookingSystem\obj\Debug\net8.0\rjimswa.dswa.cache.json
+D:\projects\HospitalBookingSystem\obj\Debug\net8.0\rjsmrazor.dswa.cache.json
+D:\projects\HospitalBookingSystem\obj\Debug\net8.0\rjsmcshtml.dswa.cache.json
+D:\projects\HospitalBookingSystem\obj\Debug\net8.0\staticwebassets.build.json.cache
+D:\projects\HospitalBookingSystem\obj\Debug\net8.0\staticwebassets.build.endpoints.json
+D:\projects\HospitalBookingSystem\obj\Debug\net8.0\swae.build.ex.cache

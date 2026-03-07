@@ -1,0 +1,93 @@
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="hero-section text-center" style="min-height: 35vh; background: linear-gradient(135deg, rgba(255,149,0,0.1) 0%, rgba(255,59,48,0.1) 100%);">
+    <div class="container fade-in-up">
+        <h1 class="display-3 fw-bold mb-3">Get in Touch</h1>
+        <p class="lead text-muted delay-100" style="max-width: 600px; margin: 0 auto;">We are here to help. Reach out to our support team or visit us at our main medical center.</p>
+    </div>
+</div>
+
+<div class="container py-5">
+    <div class="row fade-in-up delay-200">
+        <!-- Contact Information -->
+        <div class="col-lg-5 mb-5 mb-lg-0">
+            <div class="glass-panel h-100 p-5">
+                <h3 class="fw-bold mb-4">Contact Information</h3>
+                
+                <div class="d-flex align-items-center mb-4">
+                    <div class="feature-icon me-3 mb-0" style="font-size: 2rem;">📍</div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Our Location</h5>
+                        <p class="text-muted mb-0">123 Health Avenue, Medical District<br>Cityville, State 12345</p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center mb-4">
+                    <div class="feature-icon me-3 mb-0" style="font-size: 2rem;">📞</div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Phone Number</h5>
+                        <p class="text-muted mb-0">+1 (555) 123-4567<br>Emergency: 911</p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center mb-4">
+                    <div class="feature-icon me-3 mb-0" style="font-size: 2rem;">✉️</div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Email Address</h5>
+                        <p class="text-muted mb-0">info@hospitalbookingsystem.com<br>support@hospitalbookingsystem.com</p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center">
+                    <div class="feature-icon me-3 mb-0" style="font-size: 2rem;">🕒</div>
+                    <div>
+                        <h5 class="fw-bold mb-1">Working Hours</h5>
+                        <p class="text-muted mb-0">Mon - Fri: 8:00 AM - 8:00 PM<br>Emergency: 24/7</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="col-lg-7">
+            <div class="glass-panel p-5">
+                <h3 class="fw-bold mb-4">Send us a Message</h3>
+                <form class="contact-form">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="firstName" class="form-label">First Name</label>
+                            <input type="text" class="form-control" id="firstName" placeholder="John" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="lastName" class="form-label">Last Name</label>
+                            <input type="text" class="form-control" id="lastName" placeholder="Doe" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="emailAddress" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="emailAddress" placeholder="john.doe@example.com" required>
+                        </div>
+                        <div class="col-12">
+                            <label for="subject" class="form-label">Subject</label>
+                            <select class="form-control" id="subject" required>
+                                <option value="" selected disabled>Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="appointment">Appointment Issue</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" rows="5" placeholder="How can we help you?" required></textarea>
+                        </div>
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-apple w-100" onclick="alert('Message sent successfully! (This is a mock form)'); return false;">Send Message</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

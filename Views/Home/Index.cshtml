@@ -2,57 +2,112 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="hero-section">
-    <div class="container">
+<div class="hero-section" style="background: radial-gradient(circle at top right, rgba(0, 122, 255, 0.05), transparent 50%), radial-gradient(circle at bottom left, rgba(52, 199, 89, 0.05), transparent 50%); position: relative; overflow: hidden; padding-top: 4rem; padding-bottom: 2rem;">
+    <!-- Abstract background shapes -->
+    <div style="position: absolute; top: 10%; right: 5%; width: 400px; height: 400px; border-radius: 50%; background: linear-gradient(135deg, rgba(0, 122, 255, 0.1), rgba(90, 200, 250, 0.1)); filter: blur(50px); z-index: 0;"></div>
+    <div style="position: absolute; bottom: -10%; left: -5%; width: 500px; height: 500px; border-radius: 50%; background: linear-gradient(135deg, rgba(88, 86, 214, 0.05), rgba(0, 122, 255, 0.05)); filter: blur(60px); z-index: 0;"></div>
+    
+    <div class="container" style="position: relative; z-index: 1;">
         <div class="row align-items-center">
-            <div class="col-lg-6 hero-content fade-in-up">
-                <h1 class="display-1 mb-4">The Future of <br>Healthcare.</h1>
-                <p class="lead text-secondary mb-5" style="font-size: 1.5rem; font-weight: 400;">
-                    Experience the next generation of hospital appointments. Fast, secure, and purely digital.
+            <div class="col-lg-7 hero-content fade-in-up">
+                <div class="d-inline-block px-3 py-1 rounded-pill mb-4" style="background: rgba(0,122,255,0.1); color: #007aff; font-weight: 500; font-size: 0.9rem; border: 1px solid rgba(0,122,255,0.2);">
+                    <span class="me-2">✨</span> The New Standard in Healthcare
+                </div>
+                <h1 class="display-1 mb-4" style="font-size: clamp(3rem, 5vw, 4.5rem); letter-spacing: -0.03em;">
+                    Your Health.<br>
+                    <span style="background: linear-gradient(135deg, #007aff, #5ac8fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Our Priority.</span>
+                </h1>
+                <p class="lead text-secondary mb-5" style="font-size: 1.25rem; font-weight: 400; max-width: 500px; line-height: 1.6;">
+                    Experience exceptional medical care with our team of renowned specialists. Book your appointment seamlessly through our digital platform.
                 </p>
-                <div class="d-flex gap-3">
+                <div class="d-flex flex-wrap gap-3">
                     @if (User.Identity != null && !User.Identity.IsAuthenticated)
                     {
-                        <a href="/Account/Register" class="btn btn-apple">Get Started</a>
-                        <a href="/Account/Login" class="btn btn-apple-secondary">Log In</a>
+                        <a href="/Account/Register" class="btn btn-apple px-4 py-3" style="font-size: 1.1rem; box-shadow: 0 10px 20px rgba(0, 122, 255, 0.2);">Get Started Today</a>
+                        <a href="/Appointments/Index" class="btn btn-apple-secondary px-4 py-3" style="font-size: 1.1rem;">Explore Doctors</a>
                     }
                     else
                     {
-                        <a href="/Appointments/Create" class="btn btn-apple">Book Appointment</a>
-                        <a href="/Appointments" class="btn btn-apple-secondary">View History</a>
+                        <a href="/Appointments/Create" class="btn btn-apple px-4 py-3" style="font-size: 1.1rem; box-shadow: 0 10px 20px rgba(0, 122, 255, 0.2);">Book Appointment</a>
+                        <a href="/Appointments" class="btn btn-apple-secondary px-4 py-3" style="font-size: 1.1rem;">View History</a>
                     }
                 </div>
+                <div class="d-flex align-items-center mt-5 pt-3 border-top" style="border-color: rgba(0,0,0,0.05) !important;">
+                    <div class="d-flex">
+                        <!-- Mock Avatars stack -->
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #eaeaeb; border: 2px solid white; display:flex; align-items:center; justify-content:center; overflow:hidden;"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?q=80&w=100&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;"/></div>
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #eaeaeb; border: 2px solid white; margin-left:-15px; display:flex; align-items:center; justify-content:center; overflow:hidden;"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=100&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;"/></div>
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #eaeaeb; border: 2px solid white; margin-left:-15px; display:flex; align-items:center; justify-content:center; overflow:hidden;"><img src="https://images.unsplash.com/photo-1594824432258-00628178d052?q=80&w=100&auto=format&fit=crop" style="width:100%; height:100%; object-fit:cover;"/></div>
+                    </div>
+                    <div class="ms-3 text-secondary text-sm">
+                        <strong class="text-dark">10,000+</strong> Patients helped this year
+                    </div>
+                </div>
             </div>
-            <div class="col-lg-6 mt-5 mt-lg-0 fade-in-up delay-200">
-                <div class="hero-image-container">
-                    <img src="~/images/hero.png" alt="Abstract Medical" class="hero-img">
+            <div class="col-lg-5 mt-5 mt-lg-0 fade-in-up delay-200">
+                <div class="position-relative">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=2680&auto=format&fit=crop" alt="Modern Medical Dashboard" class="img-fluid rounded-4 shadow-lg" style="border: 8px solid white; transform: perspective(1000px) rotateY(-5deg); transition: transform 0.3s ease;" onmouseover="this.style.transform='perspective(1000px) rotateY(0deg)'" onmouseout="this.style.transform='perspective(1000px) rotateY(-5deg)'">
+                    
+                    <!-- Floating stat card -->
+                    <div class="glass-panel position-absolute p-3 d-flex align-items-center" style="top: 15%; right: -10%; min-width: 200px; animation: float 5s ease-in-out infinite;">
+                        <div class="feature-icon mb-0 me-3 bg-white d-flex align-items-center justify-content-center shadow-sm" style="width: 40px; height: 40px; border-radius: 12px; font-size: 1.2rem;">⭐</div>
+                        <div>
+                            <div class="fw-bold fs-5">4.9/5</div>
+                            <div class="text-secondary" style="font-size: 0.8rem;">Patient Rating</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="container py-5 mb-5">
-    <div class="row g-4">
-        <div class="col-md-4 fade-in-up delay-300">
-            <div class="glass-panel h-100">
-                <div class="feature-icon">📅</div>
-                <h3>Effortless Booking</h3>
-                <p class="text-secondary">Schedule appointments in seconds. No phone calls, no waiting lines.</p>
+<div class="container py-5 mt-5">
+    <div class="text-center mb-5 fade-in-up">
+        <h2 class="display-5 fw-bold mb-3">Why Choose HospitalBookingSystem?</h2>
+        <p class="text-secondary mx-auto" style="max-width: 600px;">We combine medical excellence with modern technology to provide you with an unparalleled healthcare experience.</p>
+    </div>
+    <div class="row g-4 pt-3">
+        <div class="col-md-4 fade-in-up delay-100">
+            <div class="glass-panel h-100 p-4 border-0 shadow-sm" style="background: white;">
+                <div class="feature-icon mb-4 d-inline-flex justify-content-center align-items-center" style="width: 60px; height: 60px; background: rgba(0, 122, 255, 0.1); border-radius: 16px; font-size: 1.8rem;">
+                    📅
+                </div>
+                <h4 class="fw-bold mb-3">Smart Scheduling</h4>
+                <p class="text-secondary" style="line-height: 1.6;">Book, reschedule, or cancel your appointments online instantly. Forget the long wait times on phone calls.</p>
+            </div>
+        </div>
+        <div class="col-md-4 fade-in-up delay-200">
+            <div class="glass-panel h-100 p-4 border-0 shadow-sm" style="background: white;">
+                <div class="feature-icon mb-4 d-inline-flex justify-content-center align-items-center" style="width: 60px; height: 60px; background: rgba(52, 199, 89, 0.1); border-radius: 16px; font-size: 1.8rem;">
+                    👨‍⚕️
+                </div>
+                <h4 class="fw-bold mb-3">Top Medical Staff</h4>
+                <p class="text-secondary" style="line-height: 1.6;">Gain access to an extensive network of highly qualified specialists globally recognized for their expertise.</p>
             </div>
         </div>
         <div class="col-md-4 fade-in-up delay-300">
-            <div class="glass-panel h-100">
-                <div class="feature-icon">👩‍⚕️</div>
-                <h3>Expert Care</h3>
-                <p class="text-secondary">Connect with top specialists across various fields of medicine.</p>
+            <div class="glass-panel h-100 p-4 border-0 shadow-sm" style="background: white;">
+                <div class="feature-icon mb-4 d-inline-flex justify-content-center align-items-center" style="width: 60px; height: 60px; background: rgba(255, 149, 0, 0.1); border-radius: 16px; font-size: 1.8rem;">
+                    🔒
+                </div>
+                <h4 class="fw-bold mb-3">Complete Privacy</h4>
+                <p class="text-secondary" style="line-height: 1.6;">Your health data is protected with enterprise-grade encryption. We strictly adhere to patient confidentiality standard.</p>
             </div>
         </div>
-        <div class="col-md-4 fade-in-up delay-300">
-            <div class="glass-panel h-100">
-                <div class="feature-icon">🔒</div>
-                <h3>Secure & Private</h3>
-                <p class="text-secondary">Your health data is encrypted and stored locally with maximum security.</p>
+    </div>
+</div>
+
+<div class="container-fluid bg-light py-5 mt-4">
+    <div class="container py-4">
+        <div class="row align-items-center fade-in-up">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="fw-bold mb-3">Ready to transform your health journey?</h2>
+                <p class="text-secondary" style="font-size: 1.1rem;">Join thousands of patients who have already switched to a more convenient, transparent, and efficient medical system.</p>
+            </div>
+            <div class="col-lg-6 text-lg-end">
+                <a href="/Appointments/Create" class="btn btn-apple px-5 py-3 me-2" style="font-size: 1.1rem;">Book Now</a>
+                <a href="/Home/Services" class="btn btn-outline-dark px-5 py-3 rounded-pill fw-medium" style="font-size: 1.1rem;">View All Services</a>
             </div>
         </div>
     </div>

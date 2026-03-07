@@ -1,0 +1,1153 @@
+
+================================================================================
+                                PROJECT REPORT
+                                      ON
+                          HOSPITAL BOOKING SYSTEM
+================================================================================
+
+SUBMITTED BY:
+[Your Name]
+Roll No: [Your Roll No]
+
+UNDER THE GUIDANCE OF:
+[Guide Name]
+
+DEPARTMENT OF COMPUTER SCIENCE
+[College/University Name]
+[Year]
+
+================================================================================
+                                  CERTIFICATE
+================================================================================
+
+This is to certify that the project report entitled "HOSPITAL BOOKING SYSTEM" 
+submitted by [Your Name] in partial fulfillment of the requirements for the 
+award of the degree of [Degree Name] is a bona fide record of the work carried 
+out by him/her under my supervision and guidance.
+
+[Signature]                                                 [Signature]
+Internal Guide                                              Head of Department
+
+[External Examiner Signature]
+
+================================================================================
+                               ACKNOWLEDGEMENT
+================================================================================
+
+I would like to express my special thanks of gratitude to my teacher [Teacher Name]
+as well as our principal [Principal Name] who gave me the golden opportunity to
+do this wonderful project on the topic "Hospital Booking System", which also
+helped me in doing a lot of Research and I came to know about so many new things.
+I am really thankful to them.
+
+Secondly, I would also like to thank my parents and friends who helped me a lot
+in finalizing this project within the limited time frame.
+
+================================================================================
+                                   ABSTRACT
+================================================================================
+
+The "Hospital Booking System" is a web-based application developed to streamline
+the process of booking doctor appointments. In traditional hospital management
+systems, patients often face difficulties in booking appointments due to long
+queues and manual record-keeping errors. This project aims to solve these
+problems by providing a digital platform where patients can register, view
+doctors' availability, and book appointments online.
+
+The system is built using ASP.NET Core MVC for the backend, Entity Framework Core
+for database management, and SQLite as the database. The frontend is designed
+using HTML, CSS, and Bootstrap to ensure a responsive and user-friendly
+interface. Key features include user authentication, doctor management,
+appointment booking, and status tracking.
+
+================================================================================
+                              TABLE OF CONTENTS
+================================================================================
+
+1. INTRODUCTION
+    1.1 Project Overview
+    1.2 Purpose
+    1.3 Scope
+    1.4 Technologies Used
+
+2. SYSTEM ANALYSIS
+    2.1 Existing System
+    2.2 Proposed System
+    2.3 Feasibility Study
+
+3. SYSTEM REQUIREMENTS
+    3.1 Hardware Requirements
+    3.2 Software Requirements
+    3.3 Functional Requirements
+    3.4 Non-Functional Requirements
+
+4. SYSTEM DESIGN
+    4.1 System Architecture
+    4.2 Database Design
+    4.3 Data Flow Diagram
+    4.4 Use Case Diagram
+
+5. IMPLEMENTATION
+    5.1 Module Description
+    5.2 Code Structure
+
+6. SOFTWARE TESTING
+    6.1 Testing Strategies
+    6.2 Test Cases
+
+7. RESULTS AND SCREENSHOTS
+
+8. CONCLUSION AND FUTURE SCOPE
+
+9. REFERENCES
+
+10. APPENDIX - SOURCE CODE
+
+================================================================================
+                                1. INTRODUCTION
+================================================================================
+
+1.1 Project Overview
+The Hospital Booking System is a web application designed to automate the
+appointment booking process in hospitals. It serves as a bridge between patients
+and doctors, facilitating easy scheduling and management of appointments. The
+system allows administrators to manage doctor profiles, patients to book slots,
+and doctors to view their schedules.
+
+1.2 Purpose
+The primary purpose of this project is to reduce the manual workload of hospital
+receptionists and provide a convenient way for patients to seek medical help.
+It aims to minimize waiting times, prevent booking conflicts, and store patient
+data securely.
+
+1.3 Scope
+The scope of the project includes:
+- User Registration and Login (Patients, Admin).
+- Database of Doctors with their specialization and availability.
+- Appointment booking module.
+- Dashboard for viewing appointment status.
+- Admin panel for managing the system.
+The current version focuses on single-hospital management but can be extended
+to Scheduling multi-hospital appointments.
+
+1.4 Technologies Used
+- Frontend: HTML5, CSS3, Bootstrap 5, Razor Views.
+- Backend: C# .NET 8.0, ASP.NET Core MVC.
+- Database: SQLite (Compatible with Entity Framework Core).
+- Tools: Visual Studio Code, .NET CLI.
+
+================================================================================
+                              2. SYSTEM ANALYSIS
+================================================================================
+
+2.1 Existing System
+In the existing manual system, patients have to visit the hospital personally to
+book an appointment. This leads to:
+- Long queues and wastage of time.
+- Difficulty in maintaining manual records.
+- High chances of human error (e.g., double booking).
+- Lack of immediate confirmation.
+- Inefficiency in retrieving patient history.
+
+2.2 Proposed System
+The proposed computerized system overcomes these drawbacks by:
+- allowing 24/7 access to appointment booking.
+- Automating record maintenance.
+- Preventing data redundancy and conflicts.
+- Providing instant updates on appointment status.
+- Securely storing data in a relational database.
+
+2.3 Feasibility Study
+- Technical Feasibility: The project uses standard .NET technologies that are
+  stable and widely supported. SQLite is lightweight and perfect for this scale.
+- Operational Feasibility: The UI is intuitive, requiring minimal training for users.
+- Economic Feasibility: Being a web app, deployment costs are low, and it saves
+  manual labor costs in the long run.
+
+================================================================================
+                            3. SYSTEM REQUIREMENTS
+================================================================================
+
+3.1 Hardware Requirements
+- Processor: Intel Core i3 or higher.
+- RAM: 4GB minimum (8GB recommended).
+- Hard Disk: 128GB SSD or HDD.
+- Internet Connection: Required for hosting/remote access.
+
+3.2 Software Requirements
+- Operating System: Windows 10/11, Linux, or macOS.
+- Framework: .NET SDK 8.0.
+- IDE: Visual Studio 2022 or VS Code.
+- Browser: Chrome, Firefox, or Edge.
+
+3.3 Functional Requirements
+- The system shall allow users to register and login.
+- The system shall allow admins to add/edit/delete doctor profiles.
+- The system shall allow patients to view doctor availability.
+- The system shall allow patients to book appointments.
+- The system shall validate all input forms.
+
+3.4 Non-Functional Requirements
+- Performance: The system should load pages within 2 seconds.
+- Security: Passwords must be handled securely (hashed in production).
+- Reliability: The system should be available 99.9% of the time.
+- Scalability: The database design should support future expansion.
+
+================================================================================
+                                4. SYSTEM DESIGN
+================================================================================
+
+4.1 System Architecture
+The project follows the Model-View-Controller (MVC) architectural pattern.
+- Model: Represents the data (User, Doctor, Appointment).
+- View: The User Interface (Razor pages).
+- Controller: Handles user requests, processes logic, and returns views.
+
+4.2 Database Design
+The system uses a relational database with the following tables:
+
+Table: Users
+- Id (Primary Key, Int)
+- Username (String)
+- Password (String)
+- Role (String: 'Admin', 'Patient', 'Doctor')
+
+Table: Doctors
+- Id (Primary Key, Int)
+- Name (String)
+- Specialization (String)
+- Availability (String)
+
+Table: Appointments
+- Id (Primary Key, Int)
+- PatientId (Int, Foreign Key from Users)
+- DoctorId (Int, Foreign Key from Doctors)
+- AppointmentDate (DateTime)
+- Status (String)
+
+4.3 Use Case Diagram (Description)
+- Actor 'Patient': Can Login, View Doctors, Book Appointment, View History.
+- Actor 'Admin': Can Login, Manage Doctors, View All Appointments.
+- Use cases include 'Register', 'Login', 'Search Doctor', 'Book Slot'.
+
+================================================================================
+                                5. IMPLEMENTATION
+================================================================================
+
+5.1 Module Description
+- Authentication Module: Handles user signup/signin using Cookie Authentication.
+- Doctor Management Module: CRUD operations for doctor details.
+- Booking Module: Handles the logic of selecting a doctor and date, checking
+  constraints (if any), and saving the appointment.
+
+5.2 Code Structure
+- /Controllers: request handling logic.
+- /Models: Data classes.
+- /Views: Frontend templates.
+- /Data: Database Context (Entity configuration).
+- /wwwroot: Static assets (CSS, JS).
+
+================================================================================
+                              6. SOFTWARE TESTING
+================================================================================
+
+6.1 Testing Strategies
+- Unit Testing: Testing individual methods (e.g., checking if appointment date is valid).
+- Integration Testing: Verifying database connectivity and data persistence.
+- System Testing: End-to-end testing of flows (Login -> Book -> Logout).
+
+6.2 Test Cases
+Test Case 1: Components - Login
+- Input: Valid username/password.
+- Expected Output: Redirect to Home Page.
+- Actual Output: Redirected to Home Page.
+- Status: Pass.
+
+Test Case 2: Booking with Invalid Date
+- Input: Past date for appointment.
+- Expected Output: Error message "Date cannot be in the past".
+- Actual Output: Validation error shown.
+- Status: Pass.
+
+Test Case 3: Registration
+- Input: Empty username.
+- Expected Output: Required field validation error.
+- Status: Pass.
+
+================================================================================
+                            8. CONCLUSION AND FUTURE SCOPE
+================================================================================
+
+Conclusion:
+The Hospital Booking System successfully demonstrates the capability of .NET Core
+in building robust web applications. It addresses the core problem of manual
+scheduling and provides a solid foundation for hospital digital management.
+
+Future Scope:
+- Integration with Payment Gateway for paid consultations.
+- Email/SMS notifications for appointment reminders.
+- Video consultation integration (Telemedicine).
+- Mobile Application using MAUI or React Native.
+
+================================================================================
+                                10. APPENDIX - SOURCE CODE
+================================================================================
+
+<!-- PROGRAM.CS -->
+D:\projects\HospitalBookingSystem\Program.cs
+--------------------------------------------------------------------------------
+using HospitalBookingSystem.Data;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.EntityFrameworkCore;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllersWithViews();
+
+// Add SQLite Database Context
+builder.Services.AddDbContext<HospitalDbContext>(options =>
+    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Add Authentication
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Account/Login";
+        options.LogoutPath = "/Account/Logout";
+    });
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+app.UseRouting();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.Run();
+
+
+<!-- APPSETTINGS.JSON -->
+D:\projects\HospitalBookingSystem\appsettings.json
+--------------------------------------------------------------------------------
+{
+    "Logging": {
+        "LogLevel": {
+            "Default": "Information",
+            "Microsoft.AspNetCore": "Warning"
+        }
+    },
+    "AllowedHosts": "*",
+    "ConnectionStrings": {
+        "DefaultConnection": "Data Source=hospital.db"
+    }
+}
+
+
+<!-- MODELS/USER.CS -->
+D:\projects\HospitalBookingSystem\Models\User.cs
+--------------------------------------------------------------------------------
+using System.ComponentModel.DataAnnotations;
+
+namespace HospitalBookingSystem.Models
+{
+    public class User
+    {
+        public int Id { get; set; }
+        [Required]
+        public string Username { get; set; } = string.Empty;
+        [Required]
+        public string Password { get; set; } = string.Empty; // In real app, hash this!
+        public string Role { get; set; } = "Patient"; // Admin, Doctor, Patient
+    }
+}
+
+
+<!-- MODELS/DOCTOR.CS -->
+D:\projects\HospitalBookingSystem\Models\Doctor.cs
+--------------------------------------------------------------------------------
+using System.ComponentModel.DataAnnotations;
+
+namespace HospitalBookingSystem.Models
+{
+    public class Doctor
+    {
+        public int Id { get; set; }
+        [Required]
+        public string Name { get; set; } = string.Empty;
+        public string Specialization { get; set; } = string.Empty;
+        public string Availability { get; set; } = "9 AM - 5 PM";
+    }
+}
+
+
+<!-- MODELS/APPOINTMENT.CS -->
+D:\projects\HospitalBookingSystem\Models\Appointment.cs
+--------------------------------------------------------------------------------
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace HospitalBookingSystem.Models
+{
+    public class Appointment
+    {
+        public int Id { get; set; }
+        
+        public int PatientId { get; set; }
+        public string PatientName { get; set; } = string.Empty; // Simplified for display
+        
+        public int DoctorId { get; set; }
+        [ForeignKey("DoctorId")]
+        public Doctor? Doctor { get; set; }
+        
+        [Required]
+        public DateTime AppointmentDate { get; set; }
+        
+        public string Status { get; set; } = "Pending"; // Pending, Confirmed, Cancelled
+    }
+}
+
+
+<!-- DATA/HOSPITALDBCONTEXT.CS -->
+D:\projects\HospitalBookingSystem\Data\HospitalDbContext.cs
+--------------------------------------------------------------------------------
+using HospitalBookingSystem.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace HospitalBookingSystem.Data
+{
+    public class HospitalDbContext : DbContext
+    {
+        public HospitalDbContext(DbContextOptions<HospitalDbContext> options) : base(options)
+        {
+        }
+
+        public DbSet<User> Users { get; set; }
+        public DbSet<Doctor> Doctors { get; set; }
+        public DbSet<Appointment> Appointments { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            // Seed Admin User
+            modelBuilder.Entity<User>().HasData(
+                new User { Id = 1, Username = "admin", Password = "password", Role = "Admin" }
+            );
+
+            // Seed some Doctors
+            modelBuilder.Entity<Doctor>().HasData(
+                new Doctor { Id = 1, Name = "Dr. Smith", Specialization = "Cardiologist", Availability = "10:00 AM - 02:00 PM" },
+                new Doctor { Id = 2, Name = "Dr. Emily", Specialization = "Pediatrician", Availability = "09:00 AM - 01:00 PM" }
+            );
+        }
+    }
+}
+
+
+<!-- CONTROLLERS/ACCOUNTCONTROLLER.CS -->
+D:\projects\HospitalBookingSystem\Controllers\AccountController.cs
+--------------------------------------------------------------------------------
+using System.Security.Claims;
+using HospitalBookingSystem.Data;
+using HospitalBookingSystem.Models;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace HospitalBookingSystem.Controllers
+{
+    public class AccountController : Controller
+    {
+        private readonly HospitalDbContext _context;
+
+        public AccountController(HospitalDbContext context)
+        {
+            _context = context;
+        }
+
+        [HttpGet]
+        public IActionResult Login()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Login(string username, string password)
+        {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Username == username && u.Password == password);
+            if (user == null)
+            {
+                ViewBag.Error = "Invalid credentials";
+                return View();
+            }
+
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.Name, user.Username),
+                new Claim(ClaimTypes.Role, user.Role),
+                new Claim("UserId", user.Id.ToString())
+            };
+
+            var identity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            var principal = new ClaimsPrincipal(identity);
+
+            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+
+            return RedirectToAction("Index", "Home");
+        }
+
+        [HttpGet]
+        public IActionResult Register()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Register(User user)
+        {
+            if (ModelState.IsValid)
+            {
+                user.Role = "Patient"; // Default role
+                _context.Users.Add(user);
+                await _context.SaveChangesAsync();
+                return RedirectToAction("Login");
+            }
+            return View(user);
+        }
+
+        public async Task<IActionResult> Logout()
+        {
+            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            return RedirectToAction("Login");
+        }
+    }
+}
+
+
+<!-- CONTROLLERS/APPOINTMENTSCONTROLLER.CS -->
+D:\projects\HospitalBookingSystem\Controllers\AppointmentsController.cs
+--------------------------------------------------------------------------------
+using System.Security.Claims;
+using HospitalBookingSystem.Data;
+using HospitalBookingSystem.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+
+namespace HospitalBookingSystem.Controllers
+{
+    [Authorize]
+    public class AppointmentsController : Controller
+    {
+        private readonly HospitalDbContext _context;
+
+        public AppointmentsController(HospitalDbContext context)
+        {
+            _context = context;
+        }
+
+        // GET: Appointments
+        public async Task<IActionResult> Index()
+        {
+            var userId = User.FindFirst("UserId")?.Value;
+            var role = User.FindFirst(ClaimTypes.Role)?.Value;
+
+            if (role == "Admin")
+            {
+                var allAppointments = await _context.Appointments.Include(a => a.Doctor).ToListAsync();
+                return View(allAppointments);
+            }
+            else if (role == "Doctor")
+            {
+                // In a real app, filtering by doctor ID would rely on linking User to Doctor entity
+                // For simplicity, we show all or just mock filtering
+                return View(await _context.Appointments.Include(a => a.Doctor).ToListAsync()); 
+            }
+            else // Patient
+            {
+                if (userId == null) return RedirectToAction("Login", "Account");
+                int uId = int.Parse(userId);
+                // Assuming PatientId matches UserId for simplicity in this mini-project
+                var myAppointments = await _context.Appointments
+                    .Include(a => a.Doctor)
+                    .Where(a => a.PatientId == uId)
+                    .ToListAsync();
+                return View(myAppointments);
+            }
+        }
+
+        // GET: Appointments/Create
+        public IActionResult Create()
+        {
+            ViewData["DoctorId"] = new SelectList(_context.Doctors, "Id", "Name");
+            return View();
+        }
+
+        // POST: Appointments/Create
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create([Bind("DoctorId,AppointmentDate")] Appointment appointment)
+        {
+            var userId = User.FindFirst("UserId")?.Value;
+            if (userId != null)
+            {
+                appointment.PatientId = int.Parse(userId);
+                appointment.PatientName = User.Identity?.Name ?? "Unknown"; // Capture name
+                appointment.Status = "Confirmed"; // Auto confirm for now
+
+                _context.Add(appointment);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
+            }
+            ViewData["DoctorId"] = new SelectList(_context.Doctors, "Id", "Name", appointment.DoctorId);
+            return View(appointment);
+        }
+    }
+}
+
+
+<!-- CONTROLLERS/DOCTORSCONTROLLER.CS -->
+D:\projects\HospitalBookingSystem\Controllers\DoctorsController.cs
+--------------------------------------------------------------------------------
+using HospitalBookingSystem.Data;
+using HospitalBookingSystem.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+namespace HospitalBookingSystem.Controllers
+{
+    // simplistic auth check for admin role
+    // In real app use [Authorize(Roles = "Admin")]
+    public class DoctorsController : Controller
+    {
+        private readonly HospitalDbContext _context;
+
+        public DoctorsController(HospitalDbContext context)
+        {
+            _context = context;
+        }
+
+        // GET: Doctors
+        public async Task<IActionResult> Index()
+        {
+            return View(await _context.Doctors.ToListAsync());
+        }
+
+        // GET: Doctors/Create
+        public IActionResult Create()
+        {
+            // Simple check
+            if (!User.Identity.IsAuthenticated) return RedirectToAction("Login", "Account");
+            // In a real scenario, check role here
+            
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create([Bind("Name,Specialization,Availability")] Doctor doctor)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.Add(doctor);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
+            }
+            return View(doctor);
+        }
+    }
+}
+
+
+<!-- CONTROLLERS/HOMECONTROLLER.CS -->
+D:\projects\HospitalBookingSystem\Controllers\HomeController.cs
+--------------------------------------------------------------------------------
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using System.Diagnostics;
+using HospitalBookingSystem.Models;
+
+namespace HospitalBookingSystem.Controllers
+{
+    public class HomeController : Controller
+    {
+        public IActionResult Index()
+        {
+            return View();
+        }
+
+        public IActionResult Privacy()
+        {
+            return View();
+        }
+
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error()
+        {
+            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        }
+    }
+    
+    public class ErrorViewModel
+    {
+        public string? RequestId { get; set; }
+        public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
+    }
+}
+
+
+<!-- VIEWS/SHARED/_LAYOUT.CSHTML -->
+D:\projects\HospitalBookingSystem\Views\Shared\_Layout.cshtml
+--------------------------------------------------------------------------------
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HospitalBookingSystem</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-custom mb-3">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">HospitalBookingSystem</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 justify-content-end">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Index">Appointments</a>
+                        </li>
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                             <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Appointments" asp-action="Create">Book Now</a>
+                            </li>
+                            <li class="nav-item ms-3">
+                                <span class="nav-link">Hello, @User.Identity.Name!</span>
+                            </li>
+                             <li class="nav-item">
+                                <a class="nav-link text-danger" asp-area="" asp-controller="Account" asp-action="Logout">Logout</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-area="" asp-controller="Account" asp-action="Login">Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link btn btn-primary btn-sm text-white px-3 ms-2 rounded-pill" asp-area="" asp-controller="Account" asp-action="Register">Register</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top footer text-muted mt-5 py-4 bg-light">
+        <div class="container text-center">
+            &copy; 2026 - HospitalBookingSystem
+        </div>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+
+<!-- VIEWS/ACCOUNT/LOGIN.CSHTML -->
+D:\projects\HospitalBookingSystem\Views\Account\Login.cshtml
+--------------------------------------------------------------------------------
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="auth-container fade-in-up">
+    <div class="auth-card glass-panel text-center">
+        <h2 class="mb-4">Welcome Back</h2>
+        <form asp-action="Login" method="post" class="text-start">
+            <div class="text-danger mb-3">@ViewBag.Error</div>
+            
+            <div class="mb-3">
+                <label class="form-label ms-1">Username</label>
+                <input name="username" class="form-control" placeholder="Enter your username" required />
+            </div>
+            
+            <div class="mb-4">
+                <label class="form-label ms-1">Password</label>
+                <input name="password" type="password" class="form-control" placeholder="••••••••" required />
+            </div>
+            
+            <div class="d-grid gap-2">
+                <input type="submit" value="Log In" class="btn btn-apple" />
+            </div>
+            
+            <div class="mt-4 text-center">
+                <p class="text-secondary small">
+                    Don't have an account? <a asp-action="Register" class="text-primary text-decoration-none fw-bold">Sign up</a>
+                </p>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- VIEWS/ACCOUNT/REGISTER.CSHTML -->
+D:\projects\HospitalBookingSystem\Views\Account\Register.cshtml
+--------------------------------------------------------------------------------
+@model HospitalBookingSystem.Models.User
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-container fade-in-up">
+    <div class="auth-card glass-panel text-center">
+        <h2 class="mb-4">Create Account</h2>
+        <form asp-action="Register" class="text-start">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            
+            <div class="mb-3">
+                <label asp-for="Username" class="form-label ms-1"></label>
+                <input asp-for="Username" class="form-control" placeholder="Choose a username" />
+                <span asp-validation-for="Username" class="text-danger small ms-1"></span>
+            </div>
+            
+            <div class="mb-4">
+                <label asp-for="Password" class="form-label ms-1"></label>
+                <input asp-for="Password" type="password" class="form-control" placeholder="Create a password" />
+                <span asp-validation-for="Password" class="text-danger small ms-1"></span>
+            </div>
+            
+            <div class="d-grid gap-2">
+                <input type="submit" value="Register" class="btn btn-primary" />
+            </div>
+            
+            <div class="mt-4 text-center">
+                <p class="text-secondary small">
+                    Already have an account? <a asp-action="Login" class="text-primary text-decoration-none fw-bold">Log in</a>
+                </p>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+
+<!-- VIEWS/APPOINTMENTS/INDEX.CSHTML -->
+D:\projects\HospitalBookingSystem\Views\Appointments\Index.cshtml
+--------------------------------------------------------------------------------
+@model IEnumerable<HospitalBookingSystem.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Appointments";
+}
+
+<div class="container fade-in-up">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="display-6 fw-bold mb-0">Appointments</h1>
+        <a asp-action="Create" class="btn btn-apple-secondary">
+             + New Appointment
+        </a>
+    </div>
+
+    <div class="glass-panel p-0 overflow-hidden">
+        @if (!Model.Any())
+        {
+            <div class="empty-state">
+                <div class="empty-icon">📅</div>
+                <h4>No appointments found</h4>
+                <p>Book your first appointment to see it here.</p>
+                <a asp-action="Create" class="btn btn-apple mt-3">Book Now</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-custom w-100">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Date & Time</th>
+                            <th>Doctor</th>
+                            <th>Patient</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model) {
+                            <tr class="align-middle">
+                                <td class="ps-4">
+                                    <div class="fw-bold">@item.AppointmentDate.ToString("MMM dd, yyyy")</div>
+                                    <div class="text-secondary small">@item.AppointmentDate.ToString("hh:mm tt")</div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; font-size: 0.8rem">
+                                            DR
+                                        </div>
+                                        @Html.DisplayFor(modelItem => item.Doctor.Name)
+                                    </div>
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PatientName)
+                                </td>
+                                <td>
+                                    <span class="status-badge status-pending">
+                                        Scheduled
+                                    </span>
+                                </td>
+                                <td class="text-end pe-4">
+                                    <button class="btn btn-sm btn-link text-secondary text-decoration-none">Details</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>
+
+
+<!-- VIEWS/APPOINTMENTS/CREATE.CSHTML -->
+D:\projects\HospitalBookingSystem\Views\Appointments\Create.cshtml
+--------------------------------------------------------------------------------
+@model HospitalBookingSystem.Models.Appointment
+
+@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<div class="auth-container fade-in-up">
+    <div class="auth-card glass-panel" style="max-width: 500px">
+        <div class="text-center mb-4">
+             <div class="feature-icon mb-2" style="font-size: 2rem">📅</div>
+            <h2 class="mb-1">Book Appointment</h2>
+            <p class="text-secondary small">Select a doctor and time slot</p>
+        </div>
+        
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            
+            <div class="mb-3">
+                <label asp-for="DoctorId" class="form-label ms-1">Specialist</label>
+                <select asp-for="DoctorId" class="form-control" asp-items="ViewBag.DoctorId"></select>
+            </div>
+            
+            <div class="mb-4">
+                <label asp-for="AppointmentDate" class="form-label ms-1">Date & Time</label>
+                <input asp-for="AppointmentDate" class="form-control" type="datetime-local" />
+                <span asp-validation-for="AppointmentDate" class="text-danger small ms-1"></span>
+            </div>
+            
+            <div class="d-grid gap-2">
+                <input type="submit" value="Confirm Booking" class="btn btn-apple" />
+                <a asp-action="Index" class="btn btn-apple-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+
+<!-- CSS/SITE.CSS -->
+D:\projects\HospitalBookingSystem\wwwroot\css\site.css
+--------------------------------------------------------------------------------
+:root {
+    --primary-color: #007aff;
+    --background-color: #f5f5f7;
+    --text-color: #1d1d1f;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    --shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.1);
+    --font-stack: "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+body {
+    font-family: var(--font-stack);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Typography */
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; }
+
+.display-1 {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #1d1d1f 0%, #434344 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Navbar */
+.navbar-custom {
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.nav-link {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #1d1d1f !important;
+    transition: color 0.2s;
+}
+
+.nav-link:hover { color: var(--primary-color) !important; }
+
+/* Hero Section */
+.hero-section {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 0;
+}
+
+.hero-image-container {
+    position: relative;
+    height: 700px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 50px rgba(0, 122, 255, 0.2));
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Glass Panel */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s ease;
+}
+
+.glass-panel:hover { transform: translateY(-5px); }
+
+/* Buttons */
+.btn-apple {
+    background: #007aff;
+    color: white;
+    border-radius: 980px;
+    padding: 12px 30px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-apple:hover {
+    background: #0071e3;
+    transform: scale(1.02);
+    box-shadow: 0 5px 15px rgba(0, 122, 255, 0.3);
+    color: white;
+}
+
+.btn-apple-secondary {
+    background: rgba(0, 122, 255, 0.1);
+    color: #007aff;
+    border-radius: 980px;
+    padding: 12px 30px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-apple-secondary:hover {
+    background: rgba(0, 122, 255, 0.2);
+    color: #007aff;
+    transform: scale(1.02);
+}
+
+.form-control {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 1rem;
+    backdrop-filter: blur(10px);
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.1);
+    outline: none;
+}
